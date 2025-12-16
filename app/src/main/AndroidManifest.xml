@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 1. 基础必备权限 -->
+    <uses-permission android:name="android.permission.INTERNET" /> <!-- 网络权限（AI接口需要） -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" /> <!-- 麦克风权限（语音识别） -->
+
+    <!-- 2. 新增定位权限（核心） -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /> <!-- 高精度GPS定位 -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- 粗略网络定位 -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> <!-- 网络定位依赖 -->
+    <!-- Android 10+ 后台定位（可选，仅前台定位也能用） -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" tools:ignore="MissingPermission" />
+
+    <!-- 3. 应用核心配置（AppCompat主题兼容，避免闪退） -->
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+
+        <!-- 主Activity配置 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
